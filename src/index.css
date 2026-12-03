@@ -1,0 +1,46 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Bricolage Grotesque", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+  }
+}
+
+@keyframes rowFlash {
+  0% {
+    background-color: rgb(239 246 255);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+@keyframes rowFlashDark {
+  0% {
+    background-color: rgba(37, 99, 235, 0.18);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+.animate-row-flash {
+  animation: rowFlash 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dark .animate-row-flash {
+  animation: rowFlashDark 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-row-flash {
+    animation: none;
+  }
+}
